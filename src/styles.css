@@ -1,0 +1,17 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+@import 'flowbite/src/themes/default';
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+@import 'ngx-toastr/toastr';
+
+@theme {
+  --color-maincolor: #00298d;
+  --color-secondcolor: #f0f2f5;
+}
+
+body {
+  font-family: 'Exo', sans-serif;
+  background-color: var(--color-secondcolor);
+}

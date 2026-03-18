@@ -1,0 +1,102 @@
+<button
+  (click)="goBack()"
+  class="mb-6 flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-semibold text-slate-700 hover:bg-gray-50 shadow-sm transition-all cursor-pointer"
+>
+  <i class="fa-solid fa-arrow-left"></i>
+  Back
+</button>
+
+<div
+  class="w-full max-w-[600px] bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden mx-auto"
+>
+  <div class="flex justify-between items-start p-4">
+    <div class="flex items-center gap-3">
+      <img
+        [src]="postDetails.user.photo"
+        [alt]="postDetails.user.name"
+        class="w-10 h-10 rounded-full object-cover border border-gray-100"
+      />
+
+      <div class="flex flex-col">
+        <span
+          class="font-bold text-slate-900 text-[15px] leading-tight hover:underline cursor-pointer"
+        >
+          {{ postDetails.user.name }}
+        </span>
+        <div class="flex items-center text-slate-500 text-[13px] gap-1 mt-0.5">
+          <span>&#64;{{ postDetails.user.username }}</span>
+          <span>&middot;</span>
+          <span class="hover:underline cursor-pointer">{{ postDetails.createdAt }}</span>
+          <span>&middot;</span>
+          <div class="flex items-center gap-1">
+            <i class="fa-solid fa-lock text-[10px]"></i>
+            <span>Only me</span>
+            <i class="fa-solid fa-chevron-down text-[10px] ml-0.5"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="text-slate-400 hover:bg-slate-100 w-8 h-8 rounded-full flex justify-center items-center transition-colors"
+    >
+      <i class="fa-solid fa-ellipsis"></i>
+    </button>
+  </div>
+
+  <div class="px-4 pb-3 text-slate-800 text-[15px] whitespace-pre-wrap">
+    {{ postDetails.body }}
+  </div>
+
+  @if (postDetails.image) {
+  <div class="w-full bg-slate-100 border-y border-gray-100">
+    <img
+      [src]="postDetails.image"
+      alt="Post content"
+      class="w-full h-auto max-h-[600px] object-contain"
+    />
+  </div>
+  }
+
+  <div class="px-4 py-3 flex justify-between items-center text-[13px] text-slate-500">
+    <div class="flex items-center gap-1.5">
+      <div class="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center">
+        <i class="fa-solid fa-thumbs-up text-[10px]"></i>
+      </div>
+      <span class="hover:underline cursor-pointer">{{ postDetails.likesCount }} likes</span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <span class="hover:underline cursor-pointer">
+        <i class="fa-solid fa-retweet mr-1"></i> {{ postDetails.sharesCount }} shares
+      </span>
+      <span class="hover:underline cursor-pointer">{{ postDetails.commentsCount }} comments</span>
+      <button class="text-blue-600 font-bold hover:underline ml-1 cursor-pointer">
+        View details
+      </button>
+    </div>
+  </div>
+
+  <div class="px-4"><hr class="border-gray-100" /></div>
+
+  <div class="flex justify-between items-center px-2 py-1">
+    <button
+      class="flex-1 flex justify-center items-center gap-2 py-2 rounded-md text-slate-600 font-semibold text-sm hover:bg-slate-50 transition-colors"
+    >
+      <i class="fa-regular fa-thumbs-up text-lg"></i>
+      Like
+    </button>
+    <button
+      class="flex-1 flex justify-center items-center gap-2 py-2 rounded-md text-slate-600 font-semibold text-sm hover:bg-slate-50 transition-colors"
+    >
+      <i class="fa-regular fa-comment text-lg"></i>
+      Comment
+    </button>
+    <button
+      class="flex-1 flex justify-center items-center gap-2 py-2 rounded-md text-slate-600 font-semibold text-sm hover:bg-slate-50 transition-colors"
+    >
+      <i class="fa-solid fa-share text-lg"></i>
+      Share
+    </button>
+  </div>
+</div>

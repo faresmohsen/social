@@ -1,0 +1,120 @@
+<main class="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-3 items-center">
+  <div>
+    <div
+      class="relative overflow-hidden bg-gradient-to-br from-purple-500 via-violet-600 to-purple-700 flex items-center justify-center min-h-screen"
+    >
+      <div class="absolute w-72 h-72 bg-white/50 rounded-full blur-3xl top-12.5 -left-12.5"></div>
+      <div
+        class="absolute w-96 h-96 bg-white/50 rounded-full blur-3xl -bottom-25 -right-12.5"
+      ></div>
+      <div class="relative text-center space-y-6 p-10">
+        <img src="./route.png" class="w-15 h-15 inline" alt="route logo" />
+        <h1
+          class="text-5xl font-extrabold bg-gradient-to-r from-orange-400 to-purple-600 text-transparent bg-clip-text"
+        >
+          Route
+        </h1>
+        <p class="font-medium text-white">
+          Route Academy is the premier IT training center in Egypt, established in 2012. We
+          specialize in delivering high-quality training courses in programming, web development,
+          and application development. We've identified the unique challenges people may face when
+          learning new technology and made efforts to provide strategies to overcome them.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="relative min-h-screen border-r border-purple-400/20 bg-[#ffffff]"></div>
+  <div class="bg-violet-200 min-h-screen flex justify-center items-center flex-col">
+    <h1
+      class="text-5xl font-extrabold bg-gradient-to-r from-orange-400 to-purple-600 text-transparent bg-clip-text mb-3"
+    >
+      Log in to Route Posts
+    </h1>
+    <p class="text-gray-700 font-bold">Log in and continue your social journey.</p>
+    <form class="grid gap-y-4 w-3/4" [formGroup]="loginForm" (ngSubmit)="submitForm()">
+      <div class="relative">
+        <input
+          [class]="{
+            'border-green-700': loginForm.get('login')?.valid,
+            'border-red-700': loginForm.get('login')?.invalid && loginForm.get('login')?.touched
+          }"
+          formControlName="login"
+          type="email"
+          id="floating_outlined"
+          class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-black appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+          placeholder=" "
+        />
+        <label
+          for="floating_outlined"
+          class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-violet-200 px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1"
+          >username or email</label
+        >
+      </div>
+      @if (loginForm.get('login')?.invalid && loginForm.get('login')?.touched) { @if
+      (loginForm.get('login')?.hasError('required')) {
+      <p class="text-2xs font-medium text-red-600">Email or username is required.</p>
+      } @else if (loginForm.get('login')?.hasError('minLength')) {
+      <p class="text-2xs font-medium text-red-600">Email or username is invalid</p>
+      }}
+      <div class="relative">
+        <input
+          #pass
+          [class]="{
+            'border-green-700': loginForm.get('login')?.valid,
+            'border-red-700': loginForm.get('login')?.invalid && loginForm.get('login')?.touched
+          }"
+          formControlName="password"
+          type="password"
+          id="floating_outlined"
+          class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-black appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+          placeholder=" "
+        />
+        <label
+          for="floating_outlined"
+          class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-violet-200 px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1"
+          >password</label
+        >
+        <span
+          (click)="showPassword(pass)"
+          class="absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer"
+          ><i [class]="pass.type === 'password' ? 'fa-eye-slash' : 'fa-eye'" class="fas"></i
+        ></span>
+      </div>
+      @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) { @if
+      (loginForm.get('password')?.hasError('required')) {
+      <p class="text-2xs font-medium text-red-600">password is required.</p>
+      } @else if (loginForm.get('password')?.hasError('pattern')) {
+      <p class="text-2xs font-medium text-red-600">
+        Password must include uppercase, lowercase, number, and special character.
+      </p>
+      }}
+      <button
+        [disabled]="loading"
+        class="bg-maincolor text-white py-1 rounded cursor-pointer disabled:bg-gray-400"
+      >
+        Login @if(loading){
+        <i class="fas fa-spinner fa-spin"></i>
+        }
+      </button>
+
+      @if(messageError){
+      <p class="text-center text-red-700 p-2 bg-[#fee2e2] border-[#fca5a5] w-1/2 m-auto">
+        {{ messageError }}
+      </p>
+      }
+
+      <button
+        routerLink="/register"
+        type="button"
+        class="cursor-pointer mt-2 border border-orange-600 text-violet-700 rounded-full py-2"
+      >
+        Create new account
+      </button>
+    </form>
+  </div>
+</main>
+
+<!-- <div class="relative">
+    <input type="text" id="floating_outlined" class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
+    <label for="floating_outlined" class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-neutral-primary px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">Floating outlined</label>
+</div> -->
